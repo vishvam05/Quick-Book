@@ -6,7 +6,7 @@ import Movie from "./pages/Movie";
 import MovieDetails from "./pages/MovieDetails";
 import SeatLayout from "./pages/SeatLayout";
 import MyBookings from "./pages/MyBookings";
-import Favouraite from "./pages/Favouraite";
+import Favourite from "./pages/Favourite";
 import Footer from "./components/Footer";
 import {Toaster} from "react-hot-toast"
 
@@ -23,7 +23,7 @@ const App = () => {
         <Route path="/movies/:id" element={<MovieDetails />} />
         <Route path="/movies/:id/:date" element={<SeatLayout />} />
         <Route path="/my-bookings" element={<MyBookings />} />
-        <Route path="/favouraite" element={<Favouraite />} />
+        <Route path="/favourite" element={<Favourite />} />
       </Routes>
       {!isAdmin && <Footer />}
 
