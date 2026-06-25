@@ -16,3 +16,6 @@ body{
   --color-primary: #F84565;
   --color-primary-dull : #D63854;
 }
+.no-scrollbar{
+  scrollbar-width: none;
+}
