@@ -11,9 +11,12 @@ import Loading from "../../components/Loading";
 import Title from "../../components/admin/Title";
 import BlurCircle from "../../components/BlurCircle";
 import { dateFormat } from "../../lib/dateFormat";
+import { useAppContext } from "../../context/AppContext";
+import toast from "react-hot-toast";
 
 const Dashboard = () => {
   const currency = import.meta.env.VITE_CURRENCY;
+  const { axios, getToken, user, image_base_url } = useAppContext();
 
   const [dashboardData, setDashboardData] = useState({
     totalBookings: 0,
@@ -48,12 +51,23 @@ const Dashboard = () => {
   ];
 
   const fetchDashboardData = async () => {
-    setDashboardData(dummyDashboardData);
-    setLoading(false);
+    try {
+      const {data} = await axios.get('/api/admin/dashboard' , {headers: {Authorization : `Bearer ${await getToken()}`}})
+      if(data.success){
+      setDashboardData(data.dashboardData)
+      setLoading(false)
+      }else{
+        toast.error(data.message)
+      }
+    } catch (error) {
+      toast.error("error fetching dashboard data:", error);
+    }
   };
   useEffect(() => {
+    if(user){
     fetchDashboardData();
-  }, []);
+    }
+  }, [user]);
 
   return !loading ? (
     <>
@@ -85,7 +99,7 @@ const Dashboard = () => {
             className="w-55 rounded-lg overflow-hidden h-full pb-3 bg-primary/10 border border-primary/20 hover:-translate-y-1 transition duration-300"
           >
             <img
-              src={show.movie.poster_path}
+              src={image_base_url + show.movie.poster_path}
               alt="movie img"
               className="h-60 w-full object-cover"
             />
@@ -97,12 +111,11 @@ const Dashboard = () => {
               </p>
               <p className="flex items-center gap-1 text-sm text-gray-400 mt-1 pr-1">
                 <StarIcon className="w-4 h-4 text-primary fill-primary" />
-                {show.movie.vote_average.toFixed(1)}
+                {show.movie.vote_average?.toFixed(1)}
               </p>
             </div>
             <p className="px-2 pt-2 text-sm text-gray-500">
               {dateFormat(show.showDateTime)}
-              
             </p>
           </div>
         ))}

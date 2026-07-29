@@ -23,7 +23,7 @@ const TrailerSection = () => {
       <div className='relative mt-6'>
         <BlurCircle top='-100px' right='-100px'/>
         <iframe src={getYouTubeEmbedUrl(currentTrailer.videoUrl)} 
-        frameborder="0"
+        frameBorder="0"
         width="960"
         height="540"
         className='mx-auto max-w-full rounded-xl overflow-hidden'
