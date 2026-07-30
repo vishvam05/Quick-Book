@@ -77,6 +77,7 @@ const releaseSeatsAndDeleteBooking = inngest.createFunction(
 );
 
 // sending mail confirmation
+const image_base_url = process.env.TMDB_IMAGE_BASE_URL;
 const sendingBookingConfirmationEmail = inngest.createFunction(
   {id: 'send-booking-confirmation-email', triggers: {event: 'app/show.booked'}},
   async({event, step})=>{
@@ -135,8 +136,8 @@ const sendingBookingConfirmationEmail = inngest.createFunction(
                     <img src="${image_base_url + booking.show.movie.poster_path}" alt="${booking.show.movie.title}" width="90" style="border-radius:8px; display:block; object-fit:cover;" />
                   </td>
                   <td style="padding:16px 16px 16px 0; vertical-align:middle;">
-                    <p style="color:#ffffff; font-size:17px; font-weight:bold; margin:0 0 6px 0;">{{movieTitle}}</p>
-                    <p style="color:#a0a0ab; font-size:13px; margin:0 0 4px 0;">{${booking.show.showDateTime}&nbsp;&bull;&nbsp; {{showTime}}</p>
+                    <p style="color:#ffffff; font-size:17px; font-weight:bold; margin:0 0 6px 0;">${booking.show.movie.title}</p>
+                    <p style="color:#a0a0ab; font-size:13px; margin:0 0 4px 0;">${booking.show.showDateTime}&nbsp;&bull;&nbsp; {{showTime}}</p>
                     <p style="color:#a0a0ab; font-size:13px; margin:0;">Booking ID: ${booking._id}</p>
                   </td>
                 </tr>
@@ -167,7 +168,7 @@ const sendingBookingConfirmationEmail = inngest.createFunction(
           <!-- CTA Button -->
           <tr>
             <td style="padding:32px 32px 8px 32px; text-align:center;">
-              <a href="/my-bookings" style="display:inline-block; background-color:#F84565; color:#ffffff; text-decoration:none; font-size:14px; font-weight:bold; padding:13px 32px; border-radius:8px;">
+              <a href="${process.env.FRONTEND_URL}/my-bookings" style="display:inline-block; background-color:#F84565; color:#ffffff; text-decoration:none; font-size:14px; font-weight:bold; padding:13px 32px; border-radius:8px;">
                 View My Bookings
               </a>
             </td>
