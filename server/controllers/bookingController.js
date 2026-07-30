@@ -1,6 +1,8 @@
 import Stripe from "stripe";
 import Booking from "../models/Booking.js";
 import Show from "../models/Show.js";
+import { Inngest } from "inngest";
+import { inngest } from "../inngest/index.js";
 
 
 // Function to check availability of selected seats
