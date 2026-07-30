@@ -5,6 +5,7 @@ import BlurCircle from "../components/BlurCircle";
 import timeFormat from "../lib/timeFormat";
 import { dateFormat } from "../lib/dateFormat.js";
 import { useAppContext } from "../context/AppContext.jsx";
+import { Link } from "react-router-dom";
 
 const MyBookings = () => {
   const currency = import.meta.env.VITE_CURRENCY;
@@ -35,13 +36,13 @@ const MyBookings = () => {
   }, [user]);
 
   return !isLoading ? (
+
     <div className="relative px-6 md:px-16 lg:px-40 pt-30 md:pt-40 min-h-[80vh]">
       <BlurCircle top="200px" left="100px" />
       <div>
         <BlurCircle bottom="0px" right="500px" />
       </div>
       <h1 className="text-lg font-semibold mb-4">My Bookings</h1>
-
       {bookings.map((item, index) => (
         <div
           key={index}
@@ -69,9 +70,9 @@ const MyBookings = () => {
                 {currency} {item.amount}
               </p>
               {!item.isPaid && (
-                <button className="bg-primary px-4 py-1.5 mb-3 text-sm rounded-full font-medium cursor-pointer">
+                <Link to={item.paymentLink} className="bg-primary px-4 py-1.5 mb-3 text-sm rounded-full font-medium cursor-pointer">
                   Pay Now
-                </button>
+                </Link>
               )}
             </div>
             <div className="text-sm">
