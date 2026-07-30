@@ -34,7 +34,7 @@ export const stripeWebhooks = async (req, res) => {
 
         //  sending confirmation mail
         await inngest.send({
-          name: "app.show.booked",
+          name: "app/show.booked",
           data: {bookingId}
         })
 
