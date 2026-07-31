@@ -1,4 +1,4 @@
-
+import { dateFormat } from "../lib/dateFormat.js"
 export const bookingConfirmationTemplate = ({booking})=>{
 return `<!DOCTYPE html>
 <html lang="en">
