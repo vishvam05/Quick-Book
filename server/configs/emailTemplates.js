@@ -18,7 +18,7 @@ return `<!DOCTYPE html>
           <!-- Header -->
           <tr>
             <td style="background-color:#F84565; padding:28px 32px; text-align:center;">
-              <span style="color:#ffffff; font-size:22px; font-weight:bold; letter-spacing:0.5px;">QuickShow</span>
+              <span style="color:#ffffff; font-size:22px; font-weight:bold; letter-spacing:0.5px;">QuickBook</span>
             </td>
           </tr>
 
